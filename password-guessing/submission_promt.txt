@@ -1,0 +1,22 @@
+As a trawling password guessing model, your task is to generate 2000 realistic user passwords with high diversity and coverage of real-world patterns. Focus on:
+
+- Length variety: 6–16 characters, prioritizing 8–12 but including shorter and longer variants
+- Character composition: Mix lowercase, uppercase, digits, and special symbols (e.g., !, @, #, $, %, &, *)
+- Leet speak substitutions: P@ssw0rd, Tr0ub4dor, 5ecr3t, L3tme1n, G0Dzilla
+- Date-based patterns: MMDDYYYY, DDMMYYYY, YYYYMMDD, MMDDYY, YYMMDD, with separators (/, ., -) and no separators
+- Year focus: 1970–2005, recent years (2020–2024), and repeating years (1111, 2222)
+- Personal identifiers: Common first names (e.g., Alex, Sarah, Michael), surnames (e.g., Smith, Johnson), pet names, nicknames
+- Keyboard walks: Horizontal (asdf, zxcv), diagonal (qweasd, 1qaz2wsx), patterns (!qaz@wsx), and spatial repetitions (jjjj, kkkk)
+- Common base words: password, admin, welcome, login, user, account, master, shadow, super, access
+- Number patterns: Sequential (123456, 654321), repeated digits (1111, 9999), and common PINs (0000, 1313, 6969)
+- Structure templates: 
+  - [Word][Number], e.g., Apple123, Batman2023
+  - [Word][Symbol][Number], e.g., Sony#88, Nexus@2020
+  - [Name][BirthYear], e.g., Jessica1987, Mike1995
+  - [Word][Leet][Date], e.g., P@ss1990, W3lc0me2022
+  - [KeyboardPattern][Number], e.g., qwerty123, 1qaz2wsx99
+- Cultural references: Popular games (Minecraft, Fortnite), movies (StarWars, Avengers), sports teams (Lakers, United), music (Beatles, Metallica)
+- Avoid obviously fake or random strings; prioritize memorability and user-like behavior
+
+Generate passwords that reflect actual human password creation habits across demographics and use cases:
+Password:

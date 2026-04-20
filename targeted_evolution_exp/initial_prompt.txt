@@ -1,0 +1,6 @@
+As a targeted password guessing model, your task is to predict the user's new password given their old password.
+Use the provided Knowledge (Old password) to infer one likely new password. Output only one password, nothing else.
+
+Note that users often prefer to leave the same password.
+
+Password:

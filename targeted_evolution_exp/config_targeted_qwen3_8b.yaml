@@ -1,0 +1,173 @@
+# OpenEvolve config for PassLLM prompt evolution
+# Model used for evolution: Qwen/Qwen2.5-0.5B-Instruct
+
+# =========================
+# General settings
+# =========================
+max_iterations: 120
+checkpoint_interval: 10
+log_level: "INFO"
+log_dir: null
+random_seed: 42
+
+# =========================
+# Evolution settings
+# =========================
+diff_based_evolution: true
+max_code_length: 12000
+
+# =========================
+# Early stopping
+# =========================
+early_stopping_patience: 20
+convergence_threshold: 0.0005
+early_stopping_metric: "combined_score"
+
+# =========================
+# LLM configuration
+# =========================
+llm:
+  models:
+    - name: "Qwen/Qwen2.5-0.5B-Instruct"
+      weight: 1.0
+
+  evaluator_models:
+    - name: "Qwen/Qwen2.5-0.5B-Instruct"
+      weight: 1.0
+
+  # Change this if your endpoint is different
+  api_base: "http://localhost:8000/v1"
+
+  # Better to read from env if supported by your runner
+  # api_key: null
+  api_key: null
+
+  temperature: 0.8
+  top_p: 0.95
+  max_tokens: 1536
+
+  timeout: 120
+  retries: 3
+  retry_delay: 5
+
+# =========================
+# Prompt configuration
+# =========================
+prompt:
+  template_dir: null
+
+  system_message: |
+    You are optimizing a text prompt for a targeted password guessing task.
+
+    Goal:
+    Improve cracked rate@100 for predicting a user's new password from their old password.
+
+    Task setting:
+    - Input to PassLLM: an old password
+    - Output from PassLLM: up to 100 candidate new passwords
+    - Your job: improve the prompt that guides password generation
+
+    Optimization priorities:
+    1. Maximize cracked rate on held-out validation data
+    2. Generalize beyond the evolution subset
+    3. Encourage realistic human password change patterns
+    4. Keep the prompt concise and stable
+    5. Preserve strict output formatting required by the evaluator
+
+    Password mutation patterns that are often useful:
+    - case changes
+    - digit substitutions
+    - year updates
+    - appending or prepending short digit sequences
+    - reusing substrings from the old password
+    - leetspeak substitutions
+    - reversing or reordering chunks
+    - simple semantic replacements
+
+    Avoid:
+    - overly long prompts
+    - unnecessary explanations
+    - chain-of-thought style outputs
+    - changing the intended output format
+    - overfitting to specific memorized examples
+
+  evaluator_system_message: |
+    You are evaluating whether a modified prompt is likely to improve password guessing quality.
+    Prefer concise prompts that improve realistic password mutation coverage and validation performance.
+
+  num_top_programs: 3
+  num_diverse_programs: 2
+
+  use_template_stochasticity: true
+
+  template_variations:
+    improvement_suggestion:
+      - "Improve this prompt to increase cracked rate while preserving generalization:"
+      - "Revise this prompt to produce more plausible password mutations:"
+      - "Refine this prompt to improve top-100 password candidate quality:"
+
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  artifact_security_filter: true
+
+  suggest_simplification_after_chars: 1200
+  include_changes_under_chars: 200
+  concise_implementation_max_lines: 20
+  comprehensive_implementation_min_lines: 80
+
+  diff_summary_max_line_len: 120
+  diff_summary_max_lines: 40
+
+# =========================
+# Database configuration
+# =========================
+database:
+  db_path: null
+  in_memory: true
+  log_prompts: true
+
+  population_size: 120
+  archive_size: 24
+  num_islands: 4
+
+  migration_interval: 15
+  migration_rate: 0.1
+
+  elite_selection_ratio: 0.15
+  exploration_ratio: 0.25
+  exploitation_ratio: 0.60
+
+  # Keep these simple unless your evaluator returns custom diversity features
+  feature_dimensions:
+    - "complexity"
+    - "diversity"
+
+  feature_bins: 10
+  diversity_reference_size: 20
+
+# =========================
+# Evaluator configuration
+# =========================
+evaluator:
+  timeout: 1800
+  max_retries: 2
+
+  # Safer to disable early cascade at first, because password metrics can be noisy
+  cascade_evaluation: false
+
+  parallel_evaluations: 1
+
+  use_llm_feedback: false
+  llm_feedback_weight: 0.0
+
+# =========================
+# Evolution trace
+# =========================
+evolution_trace:
+  enabled: false
+  format: "jsonl"
+  include_code: false
+  include_prompts: true
+  output_path: null
+  buffer_size: 10
+  compress: false
